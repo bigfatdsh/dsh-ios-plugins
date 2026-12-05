@@ -1,0 +1,48 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: permission
+  name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-account
+    model: deepseek-flash
+    reasoningEffort: max
+# ── 手机 / 平板适配层（bigfatdsh 备份还原后，按 dsh-ios 重调）──
+# 记忆：手机上省电省 token，后台抽取放宽到 80 回合 / 45 分钟，工具 schema 取精简档。
+- id: memory-lite
+  name: "@alanzhao/dsh-memory-lite"
+  config:
+    defaultPeer: dsh-web
+    extraction:
+      windowTurns: 80
+      idleTimeoutMin: 45
+    tools:
+      schemaMinimal: true
+# 工具结果落盘：上游 1.1.0 默认 200 MB / 7 天，手机上收紧到 64 MB / 72 小时。
+# inlineChars 是硬上界；1,600 是被裁结果的中位成品长度与请求面省量之间的折中。
+- id: tool-token-optimizer
+  name: dsh-tool-token-optimizer
+  config:
+    inlineChars: 1600
+    importantBudgetRatio: 0.4
+    headRatio: 0.55
+    tailRatio: 0.35
+    toolBudgets: {}
+    logSavings: false
+    recovery: spill
+    recoveryTtlHours: 72
+    recoveryMaxMB: 64

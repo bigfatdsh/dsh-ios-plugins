@@ -1,0 +1,10 @@
+{
+  "parallel": true,
+  "retry": true,
+  "resultCap": false,
+  "jsonCompact": true,
+  "cacheSafe": true,
+  "repeatGuard": true,
+  "lazyTools": true,
+  "autoCompact": false
+}
