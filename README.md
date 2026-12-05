@@ -56,8 +56,9 @@ tar -xzf plugins.tar.gz -C ~/.dsh/profiles/web/vendor/
 其余同理（`@alanzhao/dsh-memory-lite` 用 `link:vendor/dsh-memory-lite`），
 再把 `dsh.profile.bundles` 设为 `MANIFEST.json` 里的 `bundles` 顺序。
 
-`dsh-context` 是 npm 包，依赖 `zod`；优先用
-`dsh plugin --profile web add dsh-context@0.82.1` 安装，再由它自己补依赖。
+`dsh-context` 是 npm 包，依赖 `zod`；优先在 App 的插件页
+（或插件管理器）安装 `dsh-context@0.82.1`，它会自己补依赖；
+手动恢复时记得在 profile 里补 `zod@4.4.3`。
 
 **3. 应用 profile 覆盖**
 
