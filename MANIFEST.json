@@ -95,8 +95,8 @@
   ],
   "archive": {
     "path": "plugins.tar.gz",
-    "bytes": 6714748,
-    "sha256": "5cb525c067fdbe3496698a011a2d07a1dd76b3f303995f28ce9c132b9d00ccbe"
+    "bytes": 6714643,
+    "sha256": "d5a9896af5cfa1e0a68730d1259e4f90ec6fcdbf66c999bac3882b4360683bfb"
   },
   "notes": [
     "插件来自本机 ~/.dsh/profiles/web/vendor 与 node_modules，按 dsh-ios + DSH 0.2.2-rc.4 适配后打包。",
